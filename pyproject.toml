@@ -9,7 +9,7 @@ requires-python = ">=3.14"
 dependencies = [
     "fastapi>=0.141.1",
     "uvicorn[standard]>=0.51.0",
-    "sqlalchemy>=2.0,<2.2",
+    "sqlalchemy>=2.0,<2.1",  # O relay usa o driver psycopg2 padrão da série 2.0.
     "psycopg2-binary>=2.9",
     "alembic>=1.14",
     "pyjwt>=2.15.1",  # 2.13.x tem 27 advisories (bypass de HMAC vazio, forja de token)
@@ -76,16 +76,16 @@ full-test = [
 # MeterProvider + PrometheusMetricReader expoem /metrics scrapeado pelo
 # k8s/prometheus.yaml.
 otel = [
-    # Par compativel: SDK 1.42.x <-> instrumentation 0.63bx (o sdk exige
-    # semantic-conventions ==0.63bx). Atualizar os 4 juntos, em milestones.
-    "opentelemetry-sdk>=1.42,<1.43",
-    "opentelemetry-exporter-otlp-proto-grpc>=1.42,<1.43",
-    "opentelemetry-instrumentation-fastapi>=0.63b1,<0.64",
-    "opentelemetry-instrumentation-sqlalchemy>=0.63b1,<0.64",
+    # Par compativel: SDK 1.45.x <-> instrumentation 0.66bx (o sdk exige
+    # semantic-conventions ==0.66bx). Atualizar os 4 juntos, em milestones.
+    "opentelemetry-sdk>=1.45,<1.46",
+    "opentelemetry-exporter-otlp-proto-grpc>=1.45,<1.46",
+    "opentelemetry-instrumentation-fastapi>=0.66b0,<0.67",
+    "opentelemetry-instrumentation-sqlalchemy>=0.66b0,<0.67",
     # Metricas do relay (TD-022/ADR-024): o reader registra os instrumentos do
     # MeterProvider no REGISTRY default do prometheus_client; start_http_server
-    # serve /metrics. Versionado junto do SDK 1.42.x.
-    "opentelemetry-exporter-prometheus>=0.63b1,<0.64",
+    # serve /metrics. Versionado junto do SDK 1.45.x.
+    "opentelemetry-exporter-prometheus>=0.66b0,<0.67",
     "prometheus-client>=0.26.0",
 ]
 

@@ -21,7 +21,7 @@ updates:
       python-deps:
         patterns: ["*"]
         update-types: ["major", "minor", "patch"]
-    # Par otel pinado de proposito (SDK 1.42.x <-> instrumentation 0.63bx,
+    # Par otel pinado de proposito (SDK 1.45.x <-> instrumentation 0.66bx,
     # ver extra `otel` no pyproject): bump exige mover o par junto, manual.
     # Sem o ignore o Dependabot tenta, falha a resolucao e o run mensal
     # "Dependabot Updates" fica vermelho.
