@@ -221,7 +221,7 @@ Padrão da fase 3 ([ADR-033](docs/arquitetura/adr/fase3/033-cicd-multi-repo.md))
 | [`cd.yml`](.github/workflows/cd.yml) | push em `main`/`homolog` + `workflow_dispatch` | build e push das imagens no GHCR (tag por SHA) → deploy em cluster kind efêmero no runner (validação sem custo) **e**, com os secrets AWS presentes, deploy no EKS via overlay `k8s/overlays/eks` no ambiente da branch (`homologacao`/`producao`) |
 | [`full-test-ci.yml`](.github/workflows/full-test-ci.yml) | PRs + nightly | E2E concorrente contra a stack compose completa (journeys + matriz RBAC + DAST OWASP ZAP) |
 
-Atualização de dependências automatizada por [Dependabot](.github/dependabot.yml) (uv, github-actions, docker), mensal e agrupada por ecossistema.
+As atualizações mensais do Dependabot para uv, GitHub Actions e Docker estão desativadas. A [configuração anterior](.github/dependabot.yml.disabled) está disponível para consulta.
 
 > Pipelines em execução no GitHub Actions desde 01/08/2026. O [CD de produção de 07/09/2026](https://github.com/fiap-postech-sw-architecture/postech-sw-arch-p3/actions/runs/34178566291) publicou as imagens e concluiu os deploys no kind e no EKS. A `main` é protegida desde 03/09/2026: PR obrigatório, checks de CI e Security ([ADR-033, Adendos (e) e (h)](docs/arquitetura/adr/fase3/033-cicd-multi-repo.md)). O gate local espelho (`make check` e `make cd-local`) continua como pré-check antes de cada push.
 
