@@ -38,6 +38,8 @@ Updated by AI agents at task end per `postech-ai-helper/ai/canonical/task-end-re
 
 ## Gotchas
 
+- 2026-12-03 - SQLAlchemy 2.1 muda o driver padrão de `postgresql://` para psycopg 3. O relay usa a API de notificações do psycopg2, por isso o projeto fica na série 2.0 até migrar o relay e as conexões. O SDK OpenTelemetry 1.45.x e as instrumentações 0.66bx resolvem juntos com o requisito de API do FastAPI >=0.143.1.
+
 - 2026-10-06 - `gh pr merge --squash --subject` NAO acrescenta o `(#N)` ao titulo; o avaliador conta commits sem `(#N)` como diretos na `main` (app: 33, Lambda: 11, contra 20 e 8 sem PR associado de fato). Sempre incluir `(#N)` no `--subject` ou omiti-lo para usar o titulo padrao do GitHub
 - 2026-10-06 - O `\D` do Python e Unicode: sem `re.ASCII`, a normalizacao de CPF/CNPJ mantinha digitos arabe-indicos (e o `brutils.is_valid` os aceita), gerando um `documento_hash` diferente do mesmo CPF em ASCII e furando a UK de `clientes`. `documento.py` e o repositorio de OS usam `re.compile(r"\D", re.ASCII)`, em paridade com a Lambda (achado ao atender o feedback do professor da fase 3 sobre validacao de CPF)
 - 2026-10-06 - PyJWT 2.13.x ganhou 27 advisories em 10/2026 (bypass com chave HMAC vazia, forja de token por Unicode); `pip-audit` e `trivy` ficaram vermelhos em todo PR do `p3` ate o bump para 2.15.1 (e anyio 4.15.1). O PyJWT 2.15 valida o base64url do segmento de assinatura mesmo com `verify_signature=False`: JWT de teste com assinatura fake precisa de base64url valido (`c2lnbmF0dXJl`), senao `jwt.decode` levanta `DecodeError` e o teste passa ou falha pelo motivo errado. A Lambda tinha o mesmo `pyjwt==2.13.0` no runtime
