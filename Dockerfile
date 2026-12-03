@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1.7
-# Imagem base com Python 3.14 + uv pre-instalado (Astral oficial).
+# Imagem base com Python 3.15 + binario oficial do uv (Astral).
 # Ver ADR-014 para justificativa da escolha do uv como gerenciador.
 # builder e runtime DEVEM usar a MESMA minor do Python: o venv copiado
 # (--from=builder) carrega bytecode/wheels compilados para a versao do builder,
@@ -7,7 +7,10 @@
 # base image. Os TRES (`.python-version`, builder e runtime) sobem juntos. O
 # bloqueio do 3.14 caiu quando o NiceGUI 3 removeu a dep `vbuild` (que usava o
 # `pkgutil.find_loader`, removido no 3.14).
-FROM ghcr.io/astral-sh/uv:0.9-python3.14-bookworm-slim AS builder
+FROM python:3.15-slim AS python-base
+
+FROM python-base AS builder
+COPY --from=ghcr.io/astral-sh/uv:0.13.12 /uv /usr/local/bin/uv
 
 ENV UV_LINK_MODE=copy \
     UV_COMPILE_BYTECODE=1 \
@@ -34,7 +37,7 @@ COPY . .
 RUN --mount=type=cache,target=/root/.cache/uv \
     uv sync --frozen --no-dev --extra otel
 
-FROM python:3.15-slim AS runtime
+FROM python-base AS runtime
 
 ARG GIT_SHA=unknown
 ARG GIT_DATE=unknown
@@ -49,7 +52,7 @@ LABEL org.opencontainers.image.title="postech-sw-arch-p2 app" \
 # numericos, e o kubelet so consegue verificar runAsNonRoot com um UID numerico
 # (um USER por nome nao e resolvivel no admission). Pinar aqui mantem o dono dos
 # arquivos (/app) igual ao runAsUser, compativel com readOnlyRootFilesystem.
-# Pacotes do SO atualizados a cada build: a tag movel python:3.14-slim fica
+# Pacotes do SO atualizados a cada build: a tag movel python:3.15-slim fica
 # semanas sem rebuild e o trivy (security.yml, HIGH/CRITICAL com fix) passa a
 # acusar CVEs do Debian ja corrigidos no apt (perl, pcre2, sqlite, gzip em
 # 2026-09) sem nenhuma mudanca no repo. O upgrade puxa as versoes deb13uN.

@@ -307,7 +307,7 @@ Mapa completo variável → ConfigMap/Secret no cluster: [`k8s/configmap.yaml`](
 
 ## Stack
 
-- **Linguagem**: Python 3.14 (app) · Python 3.13 (Lambda, repo p3-lambda)
+- **Linguagem**: Python 3.15 (app) · Python 3.13 (Lambda, repo p3-lambda)
 - **Framework**: FastAPI
 - **Banco de dados**: PostgreSQL 16 — local em Docker/kind, **Amazon RDS** na nuvem
 - **ORM**: SQLAlchemy 2.0 (mapeamento imperativo)

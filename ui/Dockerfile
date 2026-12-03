@@ -23,7 +23,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTSTOP_GIT_DATE="${GIT_DATE}"
 
 # Instala uv via bin estatico.
-COPY --from=ghcr.io/astral-sh/uv:0.9 /uv /usr/local/bin/uv
+COPY --from=ghcr.io/astral-sh/uv:0.13.12 /uv /usr/local/bin/uv
 
 # UID/GID fixos (1001), mesmo padrao do Dockerfile do app: a UI dev tambem
 # nao precisa (nem deve) rodar como root.
