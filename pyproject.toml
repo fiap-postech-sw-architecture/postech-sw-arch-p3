@@ -43,7 +43,7 @@ test = [
     "pyyaml>=6",
 ]
 ui = [
-    "nicegui>=3.15.0,<4",
+    "nicegui>=3.15.0,<5",
     # httpx e usado direto por ui/cliente_api.py (wrapper HTTP da UI). NiceGUI
     # 3.x nao puxa httpx transitivamente, entao precisa estar declarado aqui.
     # Sem isso, `uv run --extra ui` (incluindo make ui, make seed-demo,
