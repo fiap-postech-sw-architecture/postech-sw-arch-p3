@@ -10,6 +10,8 @@ Updated by AI agents at task end per `postech-ai-helper/ai/canonical/task-end-re
 
 ## Recent decisions
 
+- 2026-12-03 - Atualizações agendadas do Dependabot desativadas por solicitação do mantenedor ao encerrar a fase. A configuração anterior está em `.github/dependabot.yml.disabled`.
+
 - 2026-12-03 - App, UI e CI usam Python 3.15. O builder da API e o runtime herdam a mesma imagem base, e o uv entra como binário separado. No próximo upgrade de Python, conferir wheels Linux do extra `otel` e da UI e validar as duas imagens.
 
 - 2026-10-06 - Feedback do professor da fase 3 (nota 86/90) tratado ponto a ponto em `docs/entrega/fase3/feedback-professor.md`: indice unico dos artefatos em `docs/fase3/README.md` (links e ancoras travados por `tests/unitarios/scripts/test_indice_fase3.py`), governanca da `main` em `docs/governanca/disciplina-de-pr.md` com `scripts/audit_pr_discipline.py` e o workflow semanal `pr-discipline.yml` (corte 03/09/2026, data da protecao) e validacao do CPF por modulo 11 na Lambda. A protecao da `main` ja existia; o professor nao a via porque `/branches/main/protection` exige admin e responde 404 a leitor
